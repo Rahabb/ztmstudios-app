@@ -56,11 +56,11 @@ export function NavHeader({ title, sub, right, dark, onBack = goBack }: { title?
 }
 
 /** Header for the 4 order steps: back, "Step n of 4", Save and exit, and the 4-part bar. */
-export function StepHeader({ n, onSaveExit }: { n: number; onSaveExit: () => void }) {
+export function StepHeader({ n, onSaveExit, onBack = goBack }: { n: number; onSaveExit: () => void; onBack?: () => void }) {
   return (
     <View>
       <View style={styles.nav}>
-        <CircleButton icon="back" label="Back" onPress={goBack} testID="back" />
+        <CircleButton icon="back" label="Back" onPress={onBack} testID="back" />
         <View style={styles.ht}>
           <Text style={styles.htB}>Step {n} of 4</Text>
         </View>

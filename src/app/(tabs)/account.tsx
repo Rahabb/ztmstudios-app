@@ -1,12 +1,3 @@
-import { Body, Screen } from '@/components/screen';
-import { Text } from '@/components/text';
+import { Account } from '@/screens/account';
 
-export default function AccountTab() {
-  return (
-    <Screen>
-      <Body>
-        <Text variant="h1" style={{ paddingTop: 10 }}>Account</Text>
-      </Body>
-    </Screen>
-  );
-}
+export default Account;

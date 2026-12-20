@@ -1,12 +1,3 @@
-import { Body, Screen } from '@/components/screen';
-import { Text } from '@/components/text';
+import { Home } from '@/screens/home';
 
-export default function HomeTab() {
-  return (
-    <Screen>
-      <Body>
-        <Text variant="h1" style={{ paddingTop: 10 }}>Home</Text>
-      </Body>
-    </Screen>
-  );
-}
+export default Home;

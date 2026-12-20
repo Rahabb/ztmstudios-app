@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useState } from 'react';
 import { Animated, StyleSheet, View } from 'react-native';
 
 import { colors } from '@/theme';
@@ -13,7 +13,7 @@ export function ProgressSegs({ at, done, big }: { at: number; done?: boolean; bi
 }
 
 function Pulse({ big }: { big?: boolean }) {
-  const o = useRef(new Animated.Value(1)).current;
+  const o = useState(() => new Animated.Value(1))[0];
   useEffect(() => {
     const loop = Animated.loop(Animated.sequence([Animated.timing(o, { toValue: 0.35, duration: 700, useNativeDriver: true }), Animated.timing(o, { toValue: 1, duration: 700, useNativeDriver: true })]));
     loop.start();

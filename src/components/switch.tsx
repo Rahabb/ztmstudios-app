@@ -1,11 +1,11 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useState } from 'react';
 import { Animated, Pressable, StyleSheet } from 'react-native';
 
 import { colors } from '@/theme';
 
 /** The prototype's green switch. */
 export function Switch({ value, onChange, label }: { value: boolean; onChange: (v: boolean) => void; label: string }) {
-  const x = useRef(new Animated.Value(value ? 20 : 0)).current;
+  const x = useState(() => new Animated.Value(value ? 20 : 0))[0];
   useEffect(() => {
     Animated.timing(x, { toValue: value ? 20 : 0, duration: 200, useNativeDriver: true }).start();
   }, [value, x]);
