@@ -55,7 +55,8 @@
     "lint": "expo lint",
     "typecheck": "tsc --noEmit",
     "test": "jest",
-    "art": "node scripts/build-art.js"
+    "art": "node scripts/build-art.js",
+    "test:db": "bash scripts/test-db.sh"
   },
   "private": true,
   "jest": {
